@@ -34,7 +34,6 @@ use format_topics\output\courseformat\content as content_base;
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class content extends content_base {
-
     /**
      * Get the name of the template to use for this templatable.
      *
@@ -51,6 +50,12 @@ class content extends content_base {
         return 'format_simple_topics/local/content';
     }
 
+    /**
+     * Export the course content data for the template.
+     *
+     * @param \renderer_base $output Renderer.
+     * @return \stdClass Template data.
+     */
     public function export_for_template(\renderer_base $output) {
         $data = parent::export_for_template($output);
         $sections = $this->export_sections($output);
@@ -62,5 +67,4 @@ class content extends content_base {
         $data->sections = $sections;
         return $data;
     }
-
 }

@@ -34,7 +34,9 @@ use coding_exception;
 
 defined('MOODLE_INTERNAL') || die();
 
-
+/**
+ * Render for activity level navigation links.
+ */
 class navigation_links_activity_renderer extends navigation_links_render_base {
     /** @var cm_info */
     protected $coursemodule;
@@ -58,10 +60,12 @@ class navigation_links_activity_renderer extends navigation_links_render_base {
     }
 
     /**
-     * @inheritdoc
+     * Render the previous and next activity navigation links.
+     *
+     * @return string
      */
     public function render_navigation_links() {
-        list($previouscm, $nextcm) = $this->get_previous_next_course_module();
+        [$previouscm, $nextcm] = $this->get_previous_next_course_module();
 
         $previous = $this->make_previous_link($previouscm);
         $next = $this->make_next_link($nextcm);
@@ -110,14 +114,14 @@ class navigation_links_activity_renderer extends navigation_links_render_base {
      */
     protected function make_previous_link($previouscm) {
         // Link to previous course module in the current section.
-        if ($previouscm and $previouscm->url instanceof \moodle_url) {
+        if ($previouscm && $previouscm->url instanceof \moodle_url) {
             return $this->make_previous_link_html($previouscm->url, $previouscm->name);
         }
 
         // Get the last activity in the prev section.
         $prevactivity = $this->get_prev_section_last_cm($this->coursemodule->sectionnum);
 
-        if ($prevactivity and $prevactivity->url instanceof \moodle_url) {
+        if ($prevactivity && $prevactivity->url instanceof \moodle_url) {
             return $this->make_previous_link_html(
                 $prevactivity->url,
                 $prevactivity->name
