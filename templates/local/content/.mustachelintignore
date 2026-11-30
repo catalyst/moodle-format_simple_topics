@@ -1,0 +1,3 @@
+# The section template is a partial rendered inside the <ul> of local/content.mustache,
+# so it cannot be validated as a standalone HTML document (root <li> element).
+section.mustache

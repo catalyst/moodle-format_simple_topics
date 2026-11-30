@@ -32,6 +32,9 @@ use course_modinfo;
 
 defined('MOODLE_INTERNAL') || die();
 
+/**
+ * Base class for navigation links renderers.
+ */
 abstract class navigation_links_render_base extends renderer_base implements navigation_links_render_interface {
     /** @var course_modinfo */
     protected $modinfo;
@@ -64,7 +67,6 @@ abstract class navigation_links_render_base extends renderer_base implements nav
             'url' => $url->out(),
             'text' => $text,
         ]);
-
     }
 
     /**
@@ -142,5 +144,4 @@ abstract class navigation_links_render_base extends renderer_base implements nav
     protected function make_previous_link_to_dashboard() {
         return $this->make_previous_link_html(new moodle_url('/my/'), get_string('myhome'));
     }
-
 }

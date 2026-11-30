@@ -15,7 +15,7 @@
     along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 }}
 {{!
-    @template core_courseformat/local/content
+    @template format_simple_topics/local/content
 
     Displays the complete course format.
 
@@ -33,6 +33,7 @@
                                     "hasname": "true"
                                 },
                                 "id": 3,
+                                "anchor": "module-3",
                                 "module": "forum",
                                 "extraclasses": "newmessages"
                             }
@@ -51,7 +52,8 @@
                 "id": 35,
                 "header": {
                     "name": "Section title",
-                    "url": "#"
+                    "url": "#",
+                    "headinglevel": 3
                 },
                 "cmlist": {
                     "cms": [
@@ -61,7 +63,8 @@
                                     "cmname": "<a class=\"aalink\" href=\"#\"><span class=\"instancename\">Another forum</span></a>",
                                     "hasname": "true"
                                 },
-                                "id": 3,
+                                "id": 6,
+                                "anchor": "module-6",
                                 "module": "forum",
                                 "extraclasses": "newmessages"
                             }
@@ -79,7 +82,8 @@
                 "id": 36,
                 "header": {
                     "name": "Section 2 title",
-                    "url": "#"
+                    "url": "#",
+                    "headinglevel": 3
                 },
                 "cmlist": {
                     "cms": [
@@ -90,6 +94,7 @@
                                     "hasname": "true"
                                 },
                                 "id": 5,
+                                "anchor": "module-5",
                                 "module": "forum",
                                 "extraclasses": "newmessages"
                             }
@@ -129,11 +134,12 @@
         },
         "sectionreturn": 1,
         "singlesection": {
-            "num": 1,
-            "id": 35,
+            "num": 5,
+            "id": 37,
             "header": {
                 "name": "Single Section Example",
-                "url": "#"
+                "url": "#",
+                "headinglevel": 3
             },
             "cmlist": {
                 "cms": [
@@ -144,6 +150,7 @@
                                 "hasname": "true"
                             },
                             "id": 4,
+                            "anchor": "module-4",
                             "module": "assign",
                             "extraclasses": ""
                         }

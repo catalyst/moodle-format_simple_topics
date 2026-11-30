@@ -31,6 +31,9 @@ use section_info;
 
 defined('MOODLE_INTERNAL') || die();
 
+/**
+ * Section progress class.
+ */
 class section_progress {
     /**
      * Incomplete status.
@@ -152,7 +155,6 @@ class section_progress {
             return reset($activities);
         } else {
             return null;
-
         }
     }
 
@@ -266,5 +268,4 @@ class section_progress {
     protected function get_activity_completion($activity) {
         return $this->get_course_completion()->get_data($activity, false);
     }
-
 }

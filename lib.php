@@ -26,8 +26,11 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-require_once($CFG->dirroot. '/course/format/topics/lib.php');
+require_once($CFG->dirroot . '/course/format/topics/lib.php');
 
+/**
+ * Main class for the Simple topics course format.
+ */
 class format_simple_topics extends format_topics {
     /**
      * Locally cached mod info object.
@@ -60,9 +63,9 @@ class format_simple_topics extends format_topics {
      *     'sr' (int) used by multipage formats to specify to which section to return
      * @return null|moodle_url
      */
-    public function get_view_url($section, $options = array()) {
+    public function get_view_url($section, $options = []) {
         $course = $this->get_course();
-        $url = new moodle_url('/course/view.php', array('id' => $course->id));
+        $url = new moodle_url('/course/view.php', ['id' => $course->id]);
 
         $sr = null;
 
@@ -86,7 +89,6 @@ class format_simple_topics extends format_topics {
             if (!empty($firstactiviturl) && $firstactiviturl instanceof moodle_url) {
                 $url = $firstactiviturl;
             }
-
         }
 
         return $url;
@@ -181,21 +183,34 @@ class format_simple_topics extends format_topics {
     }
 }
 
+// phpcs:disable PSR1.Classes.ClassDeclaration.MultipleClasses
 /**
  * Class format_simple_topics_content_footer is renderable for displaying course footer.
  * It's required by format API.
  */
 class format_simple_topics_content_footer implements renderable {
+    /** @var int|null Current section number. */
     protected $currentsection = null;
 
+    /**
+     * Constructor.
+     *
+     * @param int|null $section Current section number.
+     */
     public function __construct($section = null) {
         $this->currentsection = $section;
     }
 
+    /**
+     * Get the current section number.
+     *
+     * @return int|null
+     */
     public function get_current_section() {
         return $this->currentsection;
     }
 }
+// phpcs:enable PSR1.Classes.ClassDeclaration.MultipleClasses
 
 /**
  * Implements callback inplace_editable() allowing to edit values in-place
@@ -212,7 +227,9 @@ function format_simple_topics_inplace_editable($itemtype, $itemid, $newvalue) {
     if ($itemtype === 'sectionname' || $itemtype === 'sectionnamenl') {
         $section = $DB->get_record_sql(
             'SELECT s.* FROM {course_sections} s JOIN {course} c ON s.course = c.id WHERE s.id = ? AND c.format = ?',
-            array($itemid, 'simple_topics'), MUST_EXIST);
+            [$itemid, 'simple_topics'],
+            MUST_EXIST
+        );
         return course_get_format($section->course)->inplace_editable_update_section_name($section, $itemtype, $newvalue);
     }
 }

@@ -29,8 +29,10 @@ namespace format_simple_topics\output;
 use format_simple_topics_content_footer;
 use html_writer;
 
+/**
+ * Renderer for the Simple topics course format.
+ */
 class renderer extends \format_topics\output\renderer {
-
     /**
      * Generate a summary of a section for display on the 'course index page'
      *
@@ -66,8 +68,8 @@ class renderer extends \format_topics\output\renderer {
         $titletext = get_section_name($course, $section);
         $title = $this->output->heading(html_writer::span($titletext), 3, 'section-title');
 
-        $number = html_writer::tag('div', $section->section, array('class' => 'section-number'));
-        $tick = html_writer::tag('div', '', array('class' => 'section-tick'));
+        $number = html_writer::tag('div', $section->section, ['class' => 'section-number']);
+        $tick = html_writer::tag('div', '', ['class' => 'section-tick']);
 
         $o = '';
 
@@ -78,16 +80,19 @@ class renderer extends \format_topics\output\renderer {
             $classattr .= ' hidden';
         }
 
-        $o .= html_writer::start_tag('li', array('id' => 'section-' . $section->section,
-            'class' => $classattr, 'role' => 'region', 'aria-label' => $titletext));
+        $o .= html_writer::start_tag('li', ['id' => 'section-' . $section->section,
+            'class' => $classattr, 'role' => 'region', 'aria-label' => $titletext]);
 
-        $o .= html_writer::tag('div', '', array('class' => 'left side'));
-        $o .= html_writer::tag('div', '', array('class' => 'right side'));
-        $o .= html_writer::start_tag('div', array('class' => 'content'));
+        $o .= html_writer::tag('div', '', ['class' => 'left side']);
+        $o .= html_writer::tag('div', '', ['class' => 'right side']);
+        $o .= html_writer::start_tag('div', ['class' => 'content']);
 
         if ($section->uservisible || $config->displayhiddentopics == "1") {
-            $o .= html_writer::tag('a', $title . $number . $tick,
-                array('href' => course_get_url($course, $section->section), 'class' => $linkclasses));
+            $o .= html_writer::tag(
+                'a',
+                $title . $number . $tick,
+                ['href' => course_get_url($course, $section->section), 'class' => $linkclasses]
+            );
         }
 
         $o .= html_writer::end_tag('div');

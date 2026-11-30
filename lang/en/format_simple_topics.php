@@ -1,5 +1,4 @@
 <?php
-
 // This file is part of Moodle - http://moodle.org/
 //
 // Moodle is free software: you can redistribute it and/or modify
@@ -27,13 +26,13 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['pluginname'] = 'Simple Topics format';
-$string['sectionname'] = 'Topic';
-$string['hidefromothers'] = 'Hide topic';
-$string['showfromothers'] = 'Show topic';
-$string['prevunit'] = 'Previous Unit:';
-$string['nextunit'] = 'Next Unit:';
 $string['displayhiddentopics'] = 'Hide/display inaccessible topics';
 $string['displayhiddentopicsdesc'] = 'Display inaccessible topics greyed out if the user cannot access them. If disabled, these topics will be hidden from view.';
+$string['hidefromothers'] = 'Hide topic';
+$string['nextunit'] = 'Next Unit:';
+$string['pluginname'] = 'Simple Topics format';
+$string['prevunit'] = 'Previous Unit:';
+$string['sectionname'] = 'Topic';
+$string['showfromothers'] = 'Show topic';
 // Privacy.
 $string['privacy:metadata'] = 'This plugin does not store personal data.';
