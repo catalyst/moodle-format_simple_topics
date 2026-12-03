@@ -91,7 +91,8 @@ class navigation_links_activity_renderer extends navigation_links_render_base {
                 continue;
             }
             $cm = $this->get_modinfo()->cms[$cmid];
-            if (!$cm->uservisible) {
+            // Skip not visible activities and activities without a URL (e.g. labels).
+            if (!$cm->uservisible || !($cm->url instanceof \core\url)) {
                 continue;
             }
             if (!$found) {
@@ -167,14 +168,14 @@ class navigation_links_activity_renderer extends navigation_links_render_base {
      */
     protected function make_next_link($nextcm) {
         // Link to next course module.
-        if ($nextcm) {
+        if ($nextcm && $nextcm->url instanceof \core\url) {
             return $this->make_next_link_html($nextcm->url, $nextcm->name);
         }
 
         // Get the first activity in the next section.
         $nextactivity = $this->get_next_section_first_cm($this->coursemodule->sectionnum);
 
-        if ($nextactivity) {
+        if ($nextactivity && $nextactivity->url instanceof \core\url) {
             return $this->make_next_link_html(
                 $nextactivity->url,
                 $nextactivity->name
