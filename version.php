@@ -26,8 +26,8 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$plugin->version   = 2026112701;
-$plugin->release   = 2026112701;
+$plugin->version   = 2026112702;
+$plugin->release   = 2026112702;
 $plugin->requires  = 2026100500;
 $plugin->supported = [503, 503];
 $plugin->component = 'format_simple_topics';
